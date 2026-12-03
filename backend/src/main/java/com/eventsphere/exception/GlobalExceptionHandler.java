@@ -88,6 +88,33 @@ public class GlobalExceptionHandler {
     }
 
     /**
+     * Handles invalid event payload → HTTP 400 Bad Request.
+     */
+    @ExceptionHandler(InvalidEventException.class)
+    public ResponseEntity<MessageResponse> handleInvalidEvent(InvalidEventException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(new MessageResponse(ex.getMessage()));
+    }
+
+    /**
+     * Handles non-admin access to admin endpoints → HTTP 403 Forbidden.
+     */
+    @ExceptionHandler(AdminForbiddenException.class)
+    public ResponseEntity<MessageResponse> handleAdminForbidden(AdminForbiddenException ex) {
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
+                .body(new MessageResponse(ex.getMessage()));
+    }
+
+    /**
+     * Unreadable request body (bad JSON, bad date, non-number seats) → HTTP 400.
+     */
+    @ExceptionHandler(org.springframework.http.converter.HttpMessageNotReadableException.class)
+    public ResponseEntity<MessageResponse> handleUnreadable(org.springframework.http.converter.HttpMessageNotReadableException ex) {
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                .body(new MessageResponse("The request was not valid. Check the dates and numbers."));
+    }
+
+    /**
      * Fallback handler for all unhandled exceptions → HTTP 500.
      */
     @ExceptionHandler(Exception.class)

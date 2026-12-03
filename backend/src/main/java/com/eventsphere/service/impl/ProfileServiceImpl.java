@@ -41,6 +41,7 @@ public class ProfileServiceImpl implements ProfileService {
                 .name(user.getName())
                 .email(user.getEmail())
                 .rollNumber(user.getRollNumber())
+                .role(user.getRole() != null ? user.getRole() : "STUDENT")
                 .build();
 
         List<RegistrationResponse> regResponses = registrations.stream()

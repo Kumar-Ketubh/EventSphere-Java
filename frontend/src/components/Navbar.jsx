@@ -19,6 +19,7 @@ export default function Navbar() {
     user = {};
   }
   const firstName = (user.name || '').trim().split(/\s+/)[0];
+  const links = user.role === 'ADMIN' ? [...LINKS, { to: '/admin', label: 'Admin' }] : LINKS;
 
   const handleLogout = () => {
     clearSession();
@@ -32,7 +33,7 @@ export default function Navbar() {
           EventSphere
         </Link>
         <ul className="order-last flex w-full gap-2 sm:order-none sm:w-auto">
-          {LINKS.map(({ to, label }) => (
+          {links.map(({ to, label }) => (
             <li key={to}>
               <Link
                 to={to}

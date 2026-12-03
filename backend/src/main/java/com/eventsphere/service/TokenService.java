@@ -31,6 +31,7 @@ public class TokenService {
         JwtClaimsSet claims = JwtClaimsSet.builder()
                 .issuer("eventsphere")
                 .subject(user.getId().toString())
+                .claim("role", user.getRole() != null ? user.getRole() : "STUDENT")
                 .issuedAt(now)
                 .expiresAt(now.plus(ttl))
                 .build();

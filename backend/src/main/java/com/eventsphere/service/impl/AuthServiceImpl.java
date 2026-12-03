@@ -33,6 +33,7 @@ public class AuthServiceImpl implements AuthService {
                 .email(request.getEmail())
                 .password(request.getPassword()) // TODO: BCrypt in production
                 .rollNumber(request.getRollNumber())
+                .role("STUDENT")
                 .build();
 
         User saved = userRepository.save(user);
@@ -62,6 +63,7 @@ public class AuthServiceImpl implements AuthService {
                 .name(user.getName())
                 .email(user.getEmail())
                 .rollNumber(user.getRollNumber())
+                .role(user.getRole() != null ? user.getRole() : "STUDENT")
                 .build();
     }
 }

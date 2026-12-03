@@ -1,8 +1,10 @@
 package com.eventsphere.service.impl;
 
+import com.eventsphere.dto.CreateEventRequest;
 import com.eventsphere.dto.DashboardResponse;
 import com.eventsphere.dto.EventResponse;
 import com.eventsphere.entity.Event;
+import com.eventsphere.exception.InvalidEventException;
 import com.eventsphere.repository.EventRepository;
 import com.eventsphere.service.EventService;
 import org.springframework.stereotype.Service;
@@ -41,6 +43,46 @@ public class EventServiceImpl implements EventService {
                 .upcoming(upcoming)
                 .previous(previous)
                 .build();
+    }
+
+    @Override
+    public EventResponse createEvent(CreateEventRequest request) {
+        if (request == null || request.title() == null || request.title().isBlank()) {
+            throw new InvalidEventException("Event title is required.");
+        }
+        if (request.venue() == null || request.venue().isBlank()) {
+            throw new InvalidEventException("Event venue is required.");
+        }
+        if (request.title().trim().length() > 255) {
+            throw new InvalidEventException("Event title must be 255 characters or fewer.");
+        }
+        if (request.venue().trim().length() > 255) {
+            throw new InvalidEventException("Event venue must be 255 characters or fewer.");
+        }
+        if (request.description() != null && request.description().trim().length() > 1000) {
+            throw new InvalidEventException("Event description must be 1000 characters or fewer.");
+        }
+        if (request.startTime() == null || request.endTime() == null) {
+            throw new InvalidEventException("Start time and end time are required.");
+        }
+        if (!request.endTime().isAfter(request.startTime())) {
+            throw new InvalidEventException("End time must be after start time.");
+        }
+        if (request.totalSeats() <= 0) {
+            throw new InvalidEventException("Total seats must be greater than zero.");
+        }
+
+        Event event = Event.builder()
+                .title(request.title().trim())
+                .description(request.description() == null ? "" : request.description().trim())
+                .venue(request.venue().trim())
+                .startTime(request.startTime())
+                .endTime(request.endTime())
+                .totalSeats(request.totalSeats())
+                .bookedSeats(0)
+                .build();
+
+        return mapToEventResponse(eventRepository.save(event));
     }
 
     private EventResponse mapToEventResponse(Event event) {

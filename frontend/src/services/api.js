@@ -75,6 +75,9 @@ export const getDashboard = () => api.get('/events/dashboard');
 /** What is on now and coming up, without logging in. Used by the landing page. */
 export const getPublicEvents = () => api.get('/events/public');
 
+/** Creates a new event (admin only). */
+export const createEvent = (data) => api.post('/events', data);
+
 // ─── Seat Registration API ────────────────────────────────────────────────
 
 /**

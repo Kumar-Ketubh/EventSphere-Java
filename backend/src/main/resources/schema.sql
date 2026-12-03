@@ -30,3 +30,6 @@ CREATE TABLE IF NOT EXISTS registrations (
     CONSTRAINT fk_reg_event FOREIGN KEY (event_id) REFERENCES events(id) ON DELETE CASCADE,
     CONSTRAINT uk_user_event UNIQUE (user_id, event_id)
 );
+
+-- Role for each user: STUDENT (default) or ADMIN (can add events). Safe to run on an existing database.
+ALTER TABLE users ADD COLUMN IF NOT EXISTS role VARCHAR(20) DEFAULT 'STUDENT' NOT NULL;

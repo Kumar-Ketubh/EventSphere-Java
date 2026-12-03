@@ -37,8 +37,11 @@ export default function Login() {
       footer={
         <>
           <p className="rounded-lg border border-line bg-surface px-4 py-3 text-mist">
-            Demo account: <code className="tabular-nums whitespace-nowrap">student@college.edu</code> /{' '}
+            Demo student: <code className="tabular-nums whitespace-nowrap">student@college.edu</code> /{' '}
             <code className="tabular-nums whitespace-nowrap">password123</code>
+            <br />
+            Demo admin: <code className="tabular-nums whitespace-nowrap">admin@college.edu</code> /{' '}
+            <code className="tabular-nums whitespace-nowrap">admin123</code>
           </p>
           <p>
             New here?{' '}
