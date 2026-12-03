@@ -30,21 +30,43 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) {
         if (userRepository.count() > 0) {
+            // Existing database (e.g. the deployed one): make sure the admin account exists, then stop.
+            if (userRepository.findByEmail("admin@college.edu").isEmpty()) {
+                userRepository.save(User.builder()
+                        .name("Campus Admin")
+                        .email("admin@college.edu")
+                        .password("admin123") // TODO: BCrypt in production (see ADR-004)
+                        .rollNumber("ADMIN-01")
+                        .role("ADMIN")
+                        .build());
+                log.info("DataInitializer: Added admin user to existing data — admin@college.edu");
+            }
             log.info("DataInitializer: Data already seeded, skipping.");
             return;
         }
 
         LocalDateTime now = LocalDateTime.now();
 
-        // ─── Seed Sample User ──────────────────────────────────────────────────────
+        // ─── Seed Sample Users ─────────────────────────────────────────────────────
         User student = User.builder()
                 .name("Alex Johnson")
                 .email("student@college.edu")
                 .password("password123") // TODO: BCrypt in production (see ADR-004)
                 .rollNumber("CS2024001")
+                .role("STUDENT")
                 .build();
         userRepository.save(student);
         log.info("DataInitializer: Seeded sample user — student@college.edu");
+
+        User admin = User.builder()
+                .name("Campus Admin")
+                .email("admin@college.edu")
+                .password("admin123") // TODO: BCrypt in production (see ADR-004)
+                .rollNumber("ADMIN-01")
+                .role("ADMIN")
+                .build();
+        userRepository.save(admin);
+        log.info("DataInitializer: Seeded admin user — admin@college.edu");
 
         // ─── LIVE EVENT (currently happening) ─────────────────────────────────────
         eventRepository.save(Event.builder()

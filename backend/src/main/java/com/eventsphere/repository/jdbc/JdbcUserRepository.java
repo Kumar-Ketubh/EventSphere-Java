@@ -26,6 +26,7 @@ public class JdbcUserRepository implements UserRepository {
             .email(rs.getString("email"))
             .password(rs.getString("password"))
             .rollNumber(rs.getString("roll_number"))
+            .role(rs.getString("role"))
             .build();
 
     public JdbcUserRepository(JdbcTemplate jdbcTemplate) {
@@ -34,14 +35,14 @@ public class JdbcUserRepository implements UserRepository {
 
     @Override
     public Optional<User> findById(Long id) {
-        String sql = "SELECT id, name, email, password, roll_number FROM users WHERE id = ?";
+        String sql = "SELECT id, name, email, password, roll_number, role FROM users WHERE id = ?";
         List<User> users = jdbcTemplate.query(sql, userRowMapper, id);
         return users.isEmpty() ? Optional.empty() : Optional.of(users.get(0));
     }
 
     @Override
     public Optional<User> findByEmail(String email) {
-        String sql = "SELECT id, name, email, password, roll_number FROM users WHERE LOWER(email) = LOWER(?)";
+        String sql = "SELECT id, name, email, password, roll_number, role FROM users WHERE LOWER(email) = LOWER(?)";
         List<User> users = jdbcTemplate.query(sql, userRowMapper, email);
         return users.isEmpty() ? Optional.empty() : Optional.of(users.get(0));
     }
@@ -49,7 +50,7 @@ public class JdbcUserRepository implements UserRepository {
     @Override
     public User save(User user) {
         if (user.getId() == null) {
-            String sql = "INSERT INTO users (name, email, password, roll_number) VALUES (?, ?, ?, ?)";
+            String sql = "INSERT INTO users (name, email, password, roll_number, role) VALUES (?, ?, ?, ?, ?)";
             KeyHolder keyHolder = new GeneratedKeyHolder();
             jdbcTemplate.update(connection -> {
                 PreparedStatement ps = connection.prepareStatement(sql, new String[]{"id"});
@@ -57,6 +58,7 @@ public class JdbcUserRepository implements UserRepository {
                 ps.setString(2, user.getEmail());
                 ps.setString(3, user.getPassword());
                 ps.setString(4, user.getRollNumber());
+                ps.setString(5, user.getRole() != null ? user.getRole() : "STUDENT");
                 return ps;
             }, keyHolder);
 
@@ -66,12 +68,13 @@ public class JdbcUserRepository implements UserRepository {
             }
             return user;
         } else {
-            String sql = "UPDATE users SET name = ?, email = ?, password = ?, roll_number = ? WHERE id = ?";
+            String sql = "UPDATE users SET name = ?, email = ?, password = ?, roll_number = ?, role = ? WHERE id = ?";
             jdbcTemplate.update(sql,
                     user.getName(),
                     user.getEmail(),
                     user.getPassword(),
                     user.getRollNumber(),
+                    user.getRole() != null ? user.getRole() : "STUDENT",
                     user.getId());
             return user;
         }

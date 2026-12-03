@@ -13,16 +13,18 @@ public class User {
     private String email;
     private String password;
     private String rollNumber;
+    private String role = "STUDENT";
 
     public User() {
     }
 
-    public User(Long id, String name, String email, String password, String rollNumber) {
+    public User(Long id, String name, String email, String password, String rollNumber, String role) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.password = password;
         this.rollNumber = rollNumber;
+        this.role = role != null ? role : "STUDENT";
     }
 
     public static UserBuilder builder() {
@@ -35,6 +37,7 @@ public class User {
         private String email;
         private String password;
         private String rollNumber;
+        private String role = "STUDENT";
 
         public UserBuilder id(Long id) {
             this.id = id;
@@ -61,8 +64,13 @@ public class User {
             return this;
         }
 
+        public UserBuilder role(String role) {
+            this.role = role;
+            return this;
+        }
+
         public User build() {
-            return new User(id, name, email, password, rollNumber);
+            return new User(id, name, email, password, rollNumber, role);
         }
     }
 
@@ -104,5 +112,13 @@ public class User {
 
     public void setRollNumber(String rollNumber) {
         this.rollNumber = rollNumber;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 }

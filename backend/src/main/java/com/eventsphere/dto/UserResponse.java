@@ -9,15 +9,17 @@ public class UserResponse {
     private String name;
     private String email;
     private String rollNumber;
+    private String role;
 
     public UserResponse() {
     }
 
-    public UserResponse(Long id, String name, String email, String rollNumber) {
+    public UserResponse(Long id, String name, String email, String rollNumber, String role) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.rollNumber = rollNumber;
+        this.role = role;
     }
 
     public static UserResponseBuilder builder() {
@@ -29,6 +31,7 @@ public class UserResponse {
         private String name;
         private String email;
         private String rollNumber;
+        private String role;
 
         public UserResponseBuilder id(Long id) {
             this.id = id;
@@ -50,8 +53,13 @@ public class UserResponse {
             return this;
         }
 
+        public UserResponseBuilder role(String role) {
+            this.role = role;
+            return this;
+        }
+
         public UserResponse build() {
-            return new UserResponse(id, name, email, rollNumber);
+            return new UserResponse(id, name, email, rollNumber, role);
         }
     }
 
@@ -85,5 +93,13 @@ public class UserResponse {
 
     public void setRollNumber(String rollNumber) {
         this.rollNumber = rollNumber;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
     }
 }
